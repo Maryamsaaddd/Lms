@@ -14,4 +14,4 @@ Agile Scrum with four development sprints.
 ## Team Members
 - Habiba Ibrahim
 - Maryam Saadeldin
-- Ziad
+- Zeyad
