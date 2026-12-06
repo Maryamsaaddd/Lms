@@ -1,0 +1,32 @@
+{% extends 'facilities/base.html' %}
+{% block title %}Classrooms{% endblock %}
+
+{% block content %}
+<h1>Classrooms</h1>
+{% if rooms %}
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Capacity</th>
+                    <th scope="col">Booking</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for room in rooms %}
+                    <tr>
+                        <th scope="row">{{ room.name }}</th>
+                        <td>{{ room.location }}</td>
+                        <td>{{ room.capacity }} seats</td>
+                        <td><a href="{{ url_for('facilities.book_classroom', classroom_id=room.id) }}" aria-label="Book {{ room.name }}">Book classroom</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p class="panel">No classrooms are listed yet.</p>
+{% endif %}
+{% endblock %}
