@@ -1,5 +1,7 @@
-# Python virtual environment
+
+# Python virtual environments
 .venv/
+venv/
 
 # Python cache
 __pycache__/
@@ -10,3 +12,6 @@ instance/*.db
 
 # Environment variables
 .env
+
+# Operating system files
+.DS_Store

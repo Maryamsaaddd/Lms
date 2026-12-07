@@ -1,0 +1,17 @@
+{% extends 'facilities/base.html' %}
+{% block title %}Book {{ room.name }}{% endblock %}
+
+{% block content %}
+<h1>Book {{ room.name }}</h1>
+<p class="room-details">{{ room.location }} · {{ room.capacity }} seats</p>
+<form class="panel" method="post" action="{{ url_for('facilities.book_classroom', classroom_id=room.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="starts_at">Date and time</label>
+    {% if error %}
+        <p class="form-error" id="booking-error" role="alert">{{ error }}</p>
+    {% endif %}
+    <input type="datetime-local" id="starts_at" name="starts_at" min="{{ earliest_start }}" value="{{ submitted_time }}" required
+           {% if error %}aria-invalid="true" aria-describedby="booking-error"{% endif %}>
+    <button type="submit">Confirm booking</button>
+</form>
+{% endblock %}

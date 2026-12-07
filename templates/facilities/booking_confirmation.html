@@ -1,0 +1,16 @@
+{% extends 'facilities/base.html' %}
+{% block title %}Booking confirmed{% endblock %}
+
+{% block content %}
+<h1>Booking confirmed</h1>
+<div class="panel">
+    <dl class="booking-details">
+        <dt>Classroom</dt>
+        <dd>{{ booking.name }}</dd>
+        <dt>Location</dt>
+        <dd>{{ booking.location }}</dd>
+        <dt>Date and time</dt>
+        <dd><time datetime="{{ booking.starts_at.isoformat(timespec='minutes') }}">{{ booking.starts_at.strftime('%d %b %Y at %H:%M') }}</time></dd>
+    </dl>
+</div>
+{% endblock %}
