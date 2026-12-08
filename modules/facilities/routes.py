@@ -99,3 +99,25 @@ def _booking_form(room, submitted_time="", error=None):
         csrf_token=csrf_token,
         error=error,
     )
+@facilities.get("/my-bookings")
+def my_bookings():
+    with get_db_connection() as connection, connection.cursor(dictionary=True) as cursor:
+        cursor.execute("""
+            SELECT
+                classroom_bookings.id,
+                classrooms.name,
+                classrooms.location,
+                classroom_bookings.starts_at
+            FROM classroom_bookings
+            JOIN classrooms
+                ON classrooms.id = classroom_bookings.classroom_id
+            WHERE classroom_bookings.user_id = %s
+            ORDER BY classroom_bookings.starts_at DESC
+        """, (session["user_id"],))
+
+        bookings = cursor.fetchall()
+
+    return render_template(
+        "facilities/my_bookings.html",
+        bookings=bookings
+    )

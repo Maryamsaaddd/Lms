@@ -1,0 +1,45 @@
+{% extends 'facilities/base.html' %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="mb-4">
+        <h2>Student Dashboard</h2>
+        <p class="text-muted">Manage your classroom activities and reservations.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h4>Available Classrooms</h4>
+                <p class="text-muted">
+                    Browse classrooms and find a suitable space.
+                </p>
+                <a href="{{ url_for('facilities.classrooms') }}"
+                   class="btn btn-primary mt-auto">
+                    Browse Classrooms
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h4>My Bookings</h4>
+                <p class="text-muted">
+                    Check your reservations and booking status.
+                </p>
+                <a href="{{ url_for('facilities.my_bookings') }}"
+                   class="btn btn-primary mt-auto">
+                    View Bookings
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

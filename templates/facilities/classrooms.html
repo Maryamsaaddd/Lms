@@ -1,32 +1,87 @@
-{% extends 'facilities/base.html' %}
-{% block title %}Classrooms{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Classrooms</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { margin: 0; background: #f3f5fa; color: #263449; }
+        header {
+            background: #192f50; color: white; padding: 22px 7%;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        header a { color: white; text-decoration: none; margin-left: 20px; }
+        main { max-width: 1150px; margin: 45px auto; padding: 0 20px; }
+        h1 { font-size: 34px; margin-bottom: 8px; }
+        .subtitle { color: #718096; margin-bottom: 30px; }
+        .panel {
+            background: white; border-radius: 12px; padding: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.06);
+            overflow-x: auto;
+        }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th {
+            background: #e9eef7; color: #192f50;
+            text-align: left; padding: 17px;
+        }
+        td { padding: 18px 17px; border-bottom: 1px solid #e5e9f0; }
+        tr:last-child td { border-bottom: none; }
+        .book {
+            background: #244d7d; color: white; padding: 10px 16px;
+            border-radius: 6px; text-decoration: none; display: inline-block;
+        }
+        .book:hover { background: #163453; }
+        footer { text-align: center; padding: 30px; color: #718096; }
+    </style>
+</head>
+<body>
+<header>
+    <strong>University Management System</strong>
+    <nav>
+        <a href="{{ url_for('home') }}">Dashboard</a>
+        <a href="{{ url_for('facilities.my_bookings') }}">My Bookings</a>
+        <a href="{{ url_for('authentication.logout') }}">Logout</a>
+    </nav>
+</header>
 
-{% block content %}
-<h1>Classrooms</h1>
-{% if rooms %}
-    <div class="table-scroll">
+<main>
+    <h1>Available Classrooms</h1>
+    <p class="subtitle">Explore classrooms and reserve a suitable space.</p>
+
+    <div class="panel">
+        {% if rooms %}
         <table>
             <thead>
                 <tr>
-                    <th scope="col">Name</th>
-                    <th scope="col">Location</th>
-                    <th scope="col">Capacity</th>
-                    <th scope="col">Booking</th>
+                    <th>Classroom</th>
+                    <th>Location</th>
+                    <th>Capacity</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
                 {% for room in rooms %}
-                    <tr>
-                        <th scope="row">{{ room.name }}</th>
-                        <td>{{ room.location }}</td>
-                        <td>{{ room.capacity }} seats</td>
-                        <td><a href="{{ url_for('facilities.book_classroom', classroom_id=room.id) }}" aria-label="Book {{ room.name }}">Book classroom</a></td>
-                    </tr>
+                <tr>
+                    <td><strong>{{ room.name }}</strong></td>
+                    <td>{{ room.location }}</td>
+                    <td>{{ room.capacity }} seats</td>
+                    <td>
+                        <a class="book"
+                           href="{{ url_for('facilities.book_classroom', classroom_id=room.id) }}">
+                           Book Classroom
+                        </a>
+                    </td>
+                </tr>
                 {% endfor %}
             </tbody>
         </table>
+        {% else %}
+            <p>No classrooms are currently available.</p>
+        {% endif %}
     </div>
-{% else %}
-    <p class="panel">No classrooms are listed yet.</p>
-{% endif %}
-{% endblock %}
+</main>
+
+<footer>University Management System © 2026</footer>
+</body>
+</html>
