@@ -41,6 +41,29 @@ def course_catalog():
     )
 
 
+@curriculum.route("/my-courses")
+def my_courses():
+    student_id = session.get("user_id")
+    if student_id is None:
+        abort(401)
+
+    if session.get("role") != "student":
+        abort(403)
+
+    with get_db_connection() as connection:
+        with connection.cursor(dictionary=True) as cursor:
+            cursor.execute("""
+                SELECT courses.course_code, courses.course_name, courses.description
+                FROM enrollments
+                JOIN courses ON courses.id = enrollments.course_id
+                WHERE enrollments.student_id = %s
+                ORDER BY courses.course_code
+            """, (student_id,))
+            courses = cursor.fetchall()
+
+    return render_template("curriculum/my_courses.html", courses=courses)
+
+
 @curriculum.route("/enroll/<int:course_id>", methods=["POST"])
 def enroll(course_id):
 
