@@ -1,0 +1,138 @@
+{% extends 'facilities/base.html' %}
+
+{% block title %}Login | University Management System{% endblock %}
+
+{% block content %}
+
+<div class="login-wrapper">
+
+    <div class="login-card">
+
+        <div class="login-icon">🎓</div>
+
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Sign in to your University Management System</p>
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required>
+            </div>
+
+            <button type="submit" class="login-button">
+                Sign In →
+            </button>
+
+        </form>
+
+        <div class="login-footer">
+            University Management System © 2026
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+.login-wrapper {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.login-card {
+    background: white;
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(0,0,0,0.09);
+    text-align: center;
+}
+
+.login-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.login-card h1 {
+    color: #19365c;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #718096;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #263b59;
+    margin-bottom: 9px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d5dce5;
+    border-radius: 9px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #28578a;
+    box-shadow: 0 0 0 3px rgba(40,87,138,0.12);
+}
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    background: #19365c;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background: #28578a;
+}
+
+.login-footer {
+    margin-top: 28px;
+    color: #8994a5;
+    font-size: 13px;
+}
+</style>
+
+{% endblock %}

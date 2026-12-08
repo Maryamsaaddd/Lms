@@ -1,17 +1,160 @@
 {% extends 'facilities/base.html' %}
+
 {% block title %}Book {{ room.name }}{% endblock %}
 
 {% block content %}
-<h1>Book {{ room.name }}</h1>
-<p class="room-details">{{ room.location }} · {{ room.capacity }} seats</p>
-<form class="panel" method="post" action="{{ url_for('facilities.book_classroom', classroom_id=room.id) }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    <label for="starts_at">Date and time</label>
-    {% if error %}
-        <p class="form-error" id="booking-error" role="alert">{{ error }}</p>
-    {% endif %}
-    <input type="datetime-local" id="starts_at" name="starts_at" min="{{ earliest_start }}" value="{{ submitted_time }}" required
-           {% if error %}aria-invalid="true" aria-describedby="booking-error"{% endif %}>
-    <button type="submit">Confirm booking</button>
-</form>
+
+<div class="booking-container">
+
+    <div class="booking-header">
+        <span class="booking-icon">📚</span>
+        <h1>Book Your Classroom</h1>
+        <p>Reserve your preferred learning space</p>
+    </div>
+
+    <div class="booking-card">
+
+        <div class="room-info">
+            <h2>{{ room.name }}</h2>
+            <div class="room-details">
+                <p>📍 <strong>Location:</strong> {{ room.location }}</p>
+                <p>👥 <strong>Capacity:</strong> {{ room.capacity }} seats</p>
+            </div>
+        </div>
+
+        <form method="post"
+              action="{{ url_for('facilities.book_classroom', classroom_id=room.id) }}">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token }}">
+
+            <label for="starts_at">Select Date and Time</label>
+
+            {% if error %}
+                <p class="form-error" id="booking-error">
+                    {{ error }}
+                </p>
+            {% endif %}
+
+            <input
+                type="datetime-local"
+                id="starts_at"
+                name="starts_at"
+                min="{{ earliest_start }}"
+                value="{{ submitted_time }}"
+                required
+                {% if error %}aria-invalid="true"
+                aria-describedby="booking-error"{% endif %}
+            >
+
+            <button type="submit" class="booking-button">
+                Confirm Reservation →
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('facilities.classrooms') }}"
+           class="back-link">← Back to Classrooms</a>
+
+    </div>
+</div>
+
+<style>
+.booking-container {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.booking-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.booking-icon {
+    font-size: 45px;
+}
+
+.booking-header h1 {
+    color: #19365c;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.booking-header p {
+    color: #718096;
+}
+
+.booking-card {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.room-info {
+    background: #f0f5fc;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.room-info h2 {
+    color: #19365c;
+    margin-top: 0;
+}
+
+.room-details p {
+    margin: 10px 0;
+    color: #44546a;
+}
+
+.booking-card label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #263b59;
+}
+
+.booking-card input[type="datetime-local"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccd5e0;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+    margin-bottom: 22px;
+}
+
+.booking-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #19365c;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.booking-button:hover {
+    background: #28578a;
+}
+
+.form-error {
+    color: #c53030;
+    background: #fff0f0;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: #28578a;
+    text-decoration: none;
+}
+</style>
+
 {% endblock %}
