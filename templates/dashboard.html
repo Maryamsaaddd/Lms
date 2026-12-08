@@ -1,147 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>University Management System</title>
+{% extends 'facilities/base.html' %}
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-        }
+{% block title %}Admin Dashboard{% endblock %}
 
-        body {
-            background: #f3f5fa;
-            color: #263449;
-        }
+{% block content %}
 
-        header {
-            background: #192f50;
-            color: white;
-            padding: 22px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+<div class="container mt-5">
 
-        header h2 {
-            font-size: 22px;
-        }
+    <div class="mb-4">
+        <h2>Admin Dashboard</h2>
+        <p class="text-muted">
+            Manage university facilities, staff, curriculum, and community activities.
+        </p>
+    </div>
 
-        header a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
+    <div class="row g-4">
 
-        .container {
-            padding: 45px 7%;
-        }
-
-        .welcome {
-            margin-bottom: 35px;
-        }
-
-        .welcome h1 {
-            font-size: 34px;
-            margin-bottom: 10px;
-        }
-
-        .welcome p {
-            color: #718096;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 22px;
-        }
-
-        .card {
-            background: white;
-            padding: 28px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-        }
-
-        .card h3 {
-            margin-bottom: 12px;
-            color: #192f50;
-        }
-
-        .card p {
-            color: #718096;
-            margin-bottom: 20px;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #244d7d;
-            color: white;
-            padding: 11px 18px;
-            border-radius: 6px;
-            text-decoration: none;
-        }
-
-        .btn:hover {
-            background: #163453;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #718096;
-        }
-    </style>
-</head>
-
-<body>
-
-<header>
-    <h2>University Management System</h2>
-
-    <nav>
-        <a href="{{ url_for('facilities.classrooms') }}">Classrooms</a>
-        <a href="{{ url_for('facilities.my_bookings') }}">My Bookings</a>
-        <a href="{{ url_for('authentication.logout') }}">Logout</a>
-    </nav>
-</header>
-
-<div class="container">
-
-    <section class="welcome">
-        <h1>Welcome to Your Dashboard</h1>
-        <p>Manage your university classroom activities in one place.</p>
-    </section>
-
-    <section class="cards">
-
-        <div class="card">
-            <h3>Classrooms</h3>
-            <p>Explore available classrooms and their capacities.</p>
-            <a href="{{ url_for('facilities.classrooms') }}" class="btn">
-                View Classrooms
-            </a>
+        <!-- Facilities -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h4>Facilities Management</h4>
+                <p class="text-muted">
+                    Manage classrooms and monitor classroom bookings.
+                </p>
+                <a href="{{ url_for('facilities.classrooms') }}"
+                   class="btn btn-primary mt-auto">
+                    Manage Facilities
+                </a>
+            </div>
         </div>
 
-        <div class="card">
-            <h3>My Bookings</h3>
-            <p>View your classroom reservations and booking history.</p>
-            <a href="{{ url_for('facilities.my_bookings') }}" class="btn">
-                View Bookings
-            </a>
+        <!-- Curriculum -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h4>Curriculum Management</h4>
+                <p class="text-muted">
+                    View available courses and manage the university curriculum.
+                </p>
+                <a href="{{ url_for('curriculum.course_catalog') }}"
+                   class="btn btn-primary mt-auto">
+                    View Courses
+                </a>
+            </div>
         </div>
 
-    </section>
+        <!-- Staff -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h4>Staff Management</h4>
+                <p class="text-muted">
+                    Manage university staff and their information.
+                </p>
+            </div>
+        </div>
 
+        <!-- Community -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h4>Community</h4>
+                <p class="text-muted">
+                    Manage university community activities and services.
+                </p>
+            </div>
+        </div>
+
+    </div>
 </div>
 
-<footer>
-    University Management System © 2026
-</footer>
-
-</body>
-</html>
+{% endblock %}
