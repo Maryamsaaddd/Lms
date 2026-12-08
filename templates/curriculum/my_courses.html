@@ -1,0 +1,35 @@
+{% extends 'facilities/base.html' %}
+
+{% block title %}My Courses{% endblock %}
+
+{% block content %}
+<p><a href="{{ url_for('student.dashboard') }}">Student Dashboard</a></p>
+<h1>My Courses</h1>
+
+{% if courses %}
+    <div class="table-scroll">
+        <table aria-label="Enrolled courses">
+            <thead>
+                <tr>
+                    <th scope="col">Course Code</th>
+                    <th scope="col">Course Name</th>
+                    <th scope="col">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for course in courses %}
+                    <tr>
+                        <th scope="row">{{ course.course_code }}</th>
+                        <td>{{ course.course_name }}</td>
+                        <td>{{ course.description or '' }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p>You’re not enrolled in any courses yet.</p>
+{% endif %}
+
+<p><a href="{{ url_for('curriculum.course_catalog') }}">Browse the Course Catalog</a></p>
+{% endblock %}

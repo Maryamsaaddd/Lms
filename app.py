@@ -1,19 +1,31 @@
 import os
 
+from dotenv import load_dotenv
 from flask import Flask
+
 from modules.facilities.routes import facilities
 from modules.authentication import authentication
 from modules.staff.routes import staff
 from modules.admin.routes import admin
 from modules.student import student
+from modules.curriculum.routes import curriculum
+
+load_dotenv()
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "lms-development-secret-key-2026"
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
+
+if not app.config["SECRET_KEY"]:
+    raise RuntimeError("SECRET_KEY is missing. Please set it in your .env file.")
+
+# Register application modules
 app.register_blueprint(facilities)
 app.register_blueprint(authentication)
 app.register_blueprint(staff)
 app.register_blueprint(admin)
-app.register_blueprint(student, url_prefix='/student')
+app.register_blueprint(student, url_prefix="/student")
+app.register_blueprint(curriculum)
+
 
 @app.route("/")
 def home():
@@ -23,6 +35,7 @@ def home():
         return redirect(url_for("authentication.login"))
 
     return render_template("dashboard.html")
+
 
 if __name__ == "__main__":
     app.run(debug=True)

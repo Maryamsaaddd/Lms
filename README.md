@@ -3,30 +3,139 @@
 A University Management System developed as part of our Agile Software Engineering university project.
 
 ## Modules
+
 - Facilities
 - Curriculum
 - Staff
 - Community
 
 ## Development Methodology
+
 Agile Scrum with four development sprints.
 
 ## Team Members
+
 - Habiba Ibrahim
 - Maryam Saadeldin
 - Zeyad Magdy
+
+## Technology Stack
+
+- Python
+- Flask
+- MySQL
+- HTML
+- CSS
+- JavaScript
+
 ## Installation and Setup
 
-1. Clone the repository.
-2. Create a virtual environment:
-   python -m venv venv
-3. Activate the virtual environment:
-   source venv/bin/activate
-4. Install dependencies:
-   pip install -r requirements.txt
-5. Create a `.env` file using `.env.example`.
-6. Run the application:
-   python app.py
+### 1. Clone the Repository
 
+```bash
+git clone https://github.com/Maryamsaaddd/Lms.git
+cd Lms
+```
 
-To try the classroom flows before login and MySQL are set up, run the tests from the project folder with `python -m unittest discover -s tests -v`. The tests create a signed-in session and an in-memory database inside the test process.
+### 2. Create and Activate a Virtual Environment
+
+```bash
+python -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Create the MySQL Database
+
+Open MySQL using an administrator account and execute:
+
+```sql
+CREATE DATABASE IF NOT EXISTS university_management
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+```
+
+### 5. Create a Dedicated Database User
+
+Execute:
+
+```sql
+CREATE USER IF NOT EXISTS 'lms_app'@'localhost'
+IDENTIFIED BY 'YOUR_OWN_STRONG_PASSWORD';
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON university_management.*
+TO 'lms_app'@'localhost';
+```
+
+Replace `YOUR_OWN_STRONG_PASSWORD` with your own strong password.
+
+### 6. Configure Environment Variables
+
+Create a `.env` file in the project root directory with the following configuration:
+
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=lms_app
+DB_PASSWORD=YOUR_OWN_STRONG_PASSWORD
+DB_NAME=university_management
+SECRET_KEY=YOUR_GENERATED_SECRET_KEY
+```
+
+Generate a secret key using:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Keep your `.env` file private. Never upload it to GitHub.
+
+### 7. Initialize the Database Schema
+
+From the project root directory, execute:
+
+```bash
+mysql -u root -p -D university_management < sql/database_schema.sql
+```
+
+This creates the database tables for authentication, facilities, and course enrollment.
+
+- `users`
+- `classrooms`
+- `classroom_bookings`
+- `courses`
+- `enrollments`
+
+### 8. Insert Sample Classroom Data (Optional)
+
+To populate the classrooms table for testing:
+
+```bash
+mysql -u root -p -D university_management < sql/facilities_sample_data.sql
+```
+
+### 9. Run the Application
+
+```bash
+python app.py
+```
+
+Open the application in your browser:
+
+http://127.0.0.1:5000
+
+## Testing
+
+Run the automated tests using:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests use an in-memory database for the classroom flows.

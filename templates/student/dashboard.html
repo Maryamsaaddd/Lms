@@ -8,11 +8,38 @@
 
     <div class="mb-4">
         <h2>Student Dashboard</h2>
-        <p class="text-muted">Manage your classroom activities and reservations.</p>
+        <p class="text-muted">
+            Manage your university courses and classroom activities.
+        </p>
     </div>
 
     <div class="row g-4">
 
+        <!-- Course Catalog -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h4>Course Catalog</h4>
+                <p class="text-muted">
+                    Explore available university courses and enroll in the courses you want to study.
+                </p>
+                <a href="{{ url_for('curriculum.course_catalog') }}"
+                   class="btn btn-primary mt-auto">
+                    View Courses
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h4>My Courses</h4>
+                <a href="{{ url_for('curriculum.my_courses') }}"
+                   class="btn btn-primary mt-auto">
+                    View Enrolled Courses
+                </a>
+            </div>
+        </div>
+
+        <!-- Available Classrooms -->
         <div class="col-md-6">
             <div class="card shadow-sm border-0 p-4 h-100">
                 <h4>Available Classrooms</h4>
@@ -26,6 +53,7 @@
             </div>
         </div>
 
+        <!-- My Bookings -->
         <div class="col-md-6">
             <div class="card shadow-sm border-0 p-4 h-100">
                 <h4>My Bookings</h4>
