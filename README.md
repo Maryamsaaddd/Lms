@@ -104,13 +104,16 @@ From the project root directory, execute:
 mysql -u root -p -D university_management < sql/database_schema.sql
 ```
 
-This creates the database tables for authentication, facilities, and course enrollment.
+This creates the database tables for authentication, facilities, course enrollment, and staff management.
 
 - `users`
 - `classrooms`
 - `classroom_bookings`
 - `courses`
 - `enrollments`
+- `staff_members`
+
+If you already have a database, rerun this command to create the staff table.
 
 ### 8. Insert Sample Classroom Data (Optional)
 
