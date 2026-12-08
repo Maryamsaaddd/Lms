@@ -1,0 +1,29 @@
+{% extends 'facilities/base.html' %}
+
+{% block title %}Add Staff Member{% endblock %}
+
+{% block content %}
+    <p><a href="{{ url_for('admin.dashboard') }}">Back to Admin Dashboard</a></p>
+    <h1>Add Staff Member</h1>
+
+    {% for message in get_flashed_messages(category_filter=['staff_added']) %}
+        <p role="status">{{ message }}</p>
+    {% endfor %}
+
+    <form class="panel" method="post" action="{{ url_for('staff.add_staff_member') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        {% for name, (label, limit) in fields.items() %}
+            <label for="{{ name }}">{{ label }}</label>
+            {% if name in errors %}
+                <p class="form-error" id="{{ name }}-error">{{ errors[name] }}</p>
+            {% endif %}
+            <input id="{{ name }}" name="{{ name }}"
+                   type="{{ 'email' if name == 'email' else 'text' }}"
+                   value="{{ values.get(name, '') }}" maxlength="{{ limit }}" required
+                   {% if name in errors %}aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}>
+        {% endfor %}
+
+        <button type="submit">Add Staff Member</button>
+    </form>
+{% endblock %}
