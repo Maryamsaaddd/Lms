@@ -77,9 +77,7 @@ Replace `YOUR_OWN_STRONG_PASSWORD` with your own strong password.
 
 ### 6. Configure Environment Variables
 
-Create a `.env` file in the project root directory using `.env.example` as a template.
-
-Add the following configuration:
+Create a `.env` file in the project root directory with the following configuration:
 
 ```env
 DB_HOST=localhost
@@ -106,11 +104,13 @@ From the project root directory, execute:
 mysql -u root -p -D university_management < sql/database_schema.sql
 ```
 
-This creates the database tables required by the current Authentication and Facilities modules:
+This creates the database tables for authentication, facilities, and course enrollment.
 
 - `users`
 - `classrooms`
 - `classroom_bookings`
+- `courses`
+- `enrollments`
 
 ### 8. Insert Sample Classroom Data (Optional)
 
@@ -129,21 +129,6 @@ python app.py
 Open the application in your browser:
 
 http://127.0.0.1:5000
-
-## Classroom Viewing and Booking
-
-After logging in, users can:
-
-1. View available classrooms.
-2. Check classroom locations and capacities.
-3. Select a classroom.
-4. Choose a booking date and time.
-5. Submit a booking.
-6. View their bookings.
-
-Each booking is associated with a classroom and an authenticated user through foreign keys.
-
-A classroom can have only one booking for a given start time.
 
 ## Testing
 
