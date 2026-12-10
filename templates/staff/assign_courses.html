@@ -1,0 +1,66 @@
+
+{% extends "facilities/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2>Assign Courses to Staff</h2>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <h4>{{ staff_member.full_name }}</h4>
+            <p>Email: {{ staff_member.email }}</p>
+            <p>Department: {{ staff_member.department }}</p>
+        </div>
+    </div>
+
+    <form method="POST" class="mt-4">
+
+        <h4>Select Courses</h4>
+
+        {% if courses %}
+            {% for course in courses %}
+                <div class="form-check mb-3">
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        name="course_ids"
+                        value="{{ course.id }}"
+                        id="course{{ course.id }}"
+                        {% if course.id in assigned_course_ids %}
+                            checked
+                        {% endif %}
+                    >
+
+                    <label
+                        class="form-check-label"
+                        for="course{{ course.id }}"
+                    >
+                        <strong>{{ course.course_code }}</strong>
+                        - {{ course.course_name }}
+
+                        <br>
+                        <small>{{ course.description }}</small>
+                    </label>
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary mt-3">
+                Save Assigned Courses
+            </button>
+
+        {% else %}
+            <div class="alert alert-info">
+                No courses are available.
+            </div>
+        {% endif %}
+
+    </form>
+
+    <a href="{{ url_for('staff.staff_directory') }}"
+       class="btn btn-secondary mt-3">
+        Back to Staff Directory
+    </a>
+
+</div>
+{% endblock %}

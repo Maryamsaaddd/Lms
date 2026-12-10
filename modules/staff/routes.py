@@ -161,9 +161,147 @@ def staff_directory():
         """)
 
         staff_members = cursor.fetchall()
+
+        print("STAFF DIRECTORY DATA:", staff_members)
+        print("TOTAL STAFF:", len(staff_members))
+
         cursor.close()
 
     return render_template(
         "staff/directory.html",
         staff_members=staff_members
+    )
+
+# LMS-10: View Staff Assigned Courses
+@staff.route("/<int:staff_id>/courses", methods=["GET"])
+def staff_assigned_courses(staff_id):
+
+    if session.get("user_id") is None:
+        return redirect(url_for("authentication.login"))
+
+    if session.get("role") != "admin":
+        abort(403)
+
+    with get_db_connection() as connection:
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute("""
+            SELECT id, full_name, email, department, job_title
+            FROM staff_members
+            WHERE id = %s
+        """, (staff_id,))
+
+        staff_member = cursor.fetchone()
+
+        if staff_member is None:
+            abort(404)
+
+        cursor.execute("""
+            SELECT c.id, c.course_code, c.course_name, c.description
+            FROM staff_courses sc
+            JOIN courses c ON sc.course_id = c.id
+            WHERE sc.staff_id = %s
+            ORDER BY c.course_name ASC
+        """, (staff_id,))
+
+        assigned_courses = cursor.fetchall()
+        cursor.close()
+
+    return render_template(
+        "staff/assigned_courses.html",
+        staff_member=staff_member,
+        assigned_courses=assigned_courses
+    )
+
+# LMS-10: Assign Courses to Staff
+@staff.route("/<int:staff_id>/assign-courses", methods=["GET", "POST"])
+def assign_courses(staff_id):
+    if session.get("user_id") is None:
+        return redirect(url_for("authentication.login"))
+
+    if session.get("role") != "admin":
+        abort(403)
+
+    with get_db_connection() as connection:
+        cursor = connection.cursor(dictionary=True)
+
+        # Get staff member
+        cursor.execute("""
+            SELECT id, full_name, email, department, job_title
+            FROM staff_members
+            WHERE id = %s
+        """, (staff_id,))
+
+        staff_member = cursor.fetchone()
+
+        if staff_member is None:
+            cursor.close()
+            abort(404)
+
+        # Get all available courses
+        cursor.execute("""
+            SELECT id, course_code, course_name, description
+            FROM courses
+            ORDER BY course_name ASC
+        """)
+
+        courses = cursor.fetchall()
+
+        if request.method == "POST":
+
+            selected_courses = request.form.getlist("course_ids")
+
+            valid_course_ids = {
+                str(course["id"]) for course in courses
+            }
+            # Validate selected courses
+            if not set(selected_courses).issubset(valid_course_ids):
+                cursor.close()
+                abort(400)
+
+            # Delete previous assignments for this staff member
+            cursor.execute("""
+                DELETE FROM staff_courses
+                WHERE staff_id = %s
+            """, (staff_id,))
+
+            # Save the currently selected courses
+            if selected_courses:
+                cursor.executemany("""
+                    INSERT INTO staff_courses
+                    (staff_id, course_id)
+                    VALUES (%s, %s)
+                """, [
+                    (staff_id, int(course_id))
+                    for course_id in set(selected_courses)
+                ])
+
+            connection.commit()
+            cursor.close()
+
+            flash("Courses updated successfully.", "success")
+
+            return redirect(url_for(
+                "staff.staff_assigned_courses",
+                staff_id=staff_id
+            ))
+
+        # Get courses already assigned to this staff member
+        cursor.execute("""
+            SELECT course_id
+            FROM staff_courses
+            WHERE staff_id = %s
+        """, (staff_id,))
+
+        assigned_course_ids = [
+            row["course_id"] for row in cursor.fetchall()
+        ]
+
+        cursor.close()
+
+    return render_template(
+        "staff/assign_courses.html",
+        staff_member=staff_member,
+        courses=courses,
+        assigned_course_ids=assigned_course_ids
     )
