@@ -67,9 +67,21 @@
             </div>
         </div>
 
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h4>Community Messages</h4>
+                <a href="{{ url_for('community.view_messages') }}"
+                   class="btn btn-primary mt-auto">
+                    View Community Messages
+                </a>
+            </div>
+        </div>
+
     </div>
 </div>
     <h3>University Announcements</h3>
     <p>Stay updated with the latest university news and important notices.</p>
     <a href="{{ url_for('community.view_announcements') }}">View Announcements</a>
+{% endblock %}
+
 {% endblock %}

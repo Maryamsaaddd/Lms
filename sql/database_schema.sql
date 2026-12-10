@@ -1,3 +1,29 @@
+-- ============================================================
+-- University Management System
+-- Central Database Schema
+-- Database: university_management
+-- ============================================================
+--
+-- This file defines the core relational tables.
+-- It is the authoritative schema for the application.
+--
+-- Sample data is maintained separately:
+--   - sql/courses.sql
+--   - sql/facilities_sample_data.sql
+--
+-- Previous schema definitions are preserved in:
+--   - sql/legacy/
+--
+-- NOTE:
+-- CREATE TABLE IF NOT EXISTS does not modify existing tables.
+-- ============================================================
+
+
+-- ============================================================
+-- 1. USERS
+-- Stores user accounts, credentials, and roles.
+-- ============================================================
+
 CREATE TABLE IF NOT EXISTS users (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
@@ -96,4 +122,19 @@ CREATE TABLE IF NOT EXISTS announcements (
         FOREIGN KEY (created_by)
         REFERENCES users(id)
         ON DELETE CASCADE
+
+-- ============================================================
+-- 7. COMMUNITY MESSAGES
+-- Stores messages shared with the student community.
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS community_messages (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    author_id INT NOT NULL,
+    body TEXT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_community_messages_created (created_at, id),
+    CONSTRAINT fk_community_message_author
+        FOREIGN KEY (author_id)
+        REFERENCES users(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
