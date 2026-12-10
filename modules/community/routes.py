@@ -1,7 +1,9 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> d15efec11df94759b704d59ada7939247cbf9369
 from flask import (
-    Blueprint, render_template, request,
-    redirect, url_for, session, flash, abort
+    Blueprint, abort, flash, redirect, render_template, request, session, url_for
 )
 
 from database import get_db_connection
@@ -59,6 +61,11 @@ def create_announcement():
         return redirect(url_for("community.view_announcements"))
 
     return render_template("community/create_announcements.html")
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> d15efec11df94759b704d59ada7939247cbf9369
 @community.route("/messages")
 def view_messages():
     if session.get("user_id") is None:

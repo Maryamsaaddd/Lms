@@ -33,6 +33,12 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+
+-- ============================================================
+-- 2. CLASSROOMS
+-- Stores classroom information and capacity.
+-- ============================================================
+
 CREATE TABLE IF NOT EXISTS classrooms (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -40,6 +46,12 @@ CREATE TABLE IF NOT EXISTS classrooms (
     capacity INT UNSIGNED NOT NULL CHECK (capacity > 0),
     UNIQUE KEY uq_classroom_name_location (name, location)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+-- ============================================================
+-- 3. CLASSROOM BOOKINGS
+-- Connects users with classroom reservations.
+-- ============================================================
 
 CREATE TABLE IF NOT EXISTS classroom_bookings (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -58,12 +70,24 @@ CREATE TABLE IF NOT EXISTS classroom_bookings (
         REFERENCES users(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+
+-- ============================================================
+-- 4. COURSES
+-- Stores university course information.
+-- ============================================================
+
 CREATE TABLE IF NOT EXISTS courses (
     id INT AUTO_INCREMENT PRIMARY KEY,
     course_code VARCHAR(20) NOT NULL UNIQUE,
     course_name VARCHAR(100) NOT NULL,
     description TEXT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+-- ============================================================
+-- 5. ENROLLMENTS
+-- Connects students with their enrolled courses.
+-- ============================================================
 
 CREATE TABLE IF NOT EXISTS enrollments (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -83,6 +107,12 @@ CREATE TABLE IF NOT EXISTS enrollments (
         REFERENCES courses(id)
         ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+-- ============================================================
+-- 6. STAFF MEMBERS
+-- Stores university staff information.
+-- ============================================================
 
 CREATE TABLE IF NOT EXISTS staff_members (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -111,6 +141,7 @@ CREATE TABLE IF NOT EXISTS staff_courses (
         ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+<<<<<<< HEAD
 CREATE TABLE IF NOT EXISTS announcements (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(200) NOT NULL,
@@ -122,6 +153,8 @@ CREATE TABLE IF NOT EXISTS announcements (
         FOREIGN KEY (created_by)
         REFERENCES users(id)
         ON DELETE CASCADE
+=======
+>>>>>>> d15efec11df94759b704d59ada7939247cbf9369
 
 -- ============================================================
 -- 7. COMMUNITY MESSAGES
@@ -137,4 +170,26 @@ CREATE TABLE IF NOT EXISTS community_messages (
     CONSTRAINT fk_community_message_author
         FOREIGN KEY (author_id)
         REFERENCES users(id)
+<<<<<<< HEAD
+=======
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+-- ============================================================
+-- 8. ANNOUNCEMENTS
+-- Stores university notices published by administrators.
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS announcements (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    content TEXT NOT NULL,
+    created_by INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_announcement_creator
+        FOREIGN KEY (created_by)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+>>>>>>> d15efec11df94759b704d59ada7939247cbf9369
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
