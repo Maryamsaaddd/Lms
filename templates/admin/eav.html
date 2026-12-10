@@ -1,0 +1,298 @@
+{% extends "facilities/base.html" %}
+
+{% block title %}EAV Management{% endblock %}
+
+{% block content %}
+
+<h1>Dynamic Attributes Management</h1>
+
+<p>
+    Manage additional attributes for existing University Management System records
+    without changing the main database schema.
+</p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="panel" style="margin-bottom: 1rem;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+
+<!-- Select Entity -->
+<section class="panel" style="max-width: none; margin-bottom: 1.5rem;">
+    <h2>Select Entity</h2>
+
+    <form method="GET" action="{{ url_for('admin.eav_management') }}">
+
+        <label for="entity_name">LMS Entity</label>
+
+        <select
+            id="entity_name"
+            name="entity_name"
+            onchange="this.form.submit()"
+        >
+            {% for entity in entity_names %}
+                <option
+                    value="{{ entity }}"
+                    {% if entity == selected_entity %}selected{% endif %}
+                >
+                    {{ entity.replace('_', ' ')|title }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <noscript>
+            <button type="submit">Select Entity</button>
+        </noscript>
+
+    </form>
+</section>
+
+
+<!-- Create Attribute -->
+<section class="panel" style="max-width: none; margin-bottom: 1.5rem;">
+    <h2>Create Dynamic Attribute</h2>
+
+    <form method="POST" action="{{ url_for('admin.eav_management') }}">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="entity_name" value="{{ selected_entity }}">
+        <input type="hidden" name="action" value="create_attribute">
+
+        <label for="attribute_name">Attribute Name</label>
+        <input
+            type="text"
+            id="attribute_name"
+            name="attribute_name"
+            placeholder="Example: department"
+            required
+            maxlength="100"
+        >
+
+        <label for="data_type">Data Type</label>
+        <select id="data_type" name="data_type" required>
+            {% for data_type in data_types %}
+                <option value="{{ data_type }}">
+                    {{ data_type|title }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="description">Description (Optional)</label>
+        <input
+            type="text"
+            id="description"
+            name="description"
+            placeholder="Describe this attribute"
+        >
+
+        <button type="submit">Create Attribute</button>
+
+    </form>
+</section>
+
+
+<!-- Register Existing Record -->
+<section class="panel" style="max-width: none; margin-bottom: 1.5rem;">
+    <h2>Register Existing LMS Record</h2>
+
+    <form method="POST" action="{{ url_for('admin.eav_management') }}">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="entity_name" value="{{ selected_entity }}">
+        <input type="hidden" name="action" value="register_entity">
+
+        <label for="register_record_id">Record ID</label>
+        <input
+            type="number"
+            id="register_record_id"
+            name="record_id"
+            min="1"
+            required
+            placeholder="Enter existing LMS record ID"
+        >
+
+        <button type="submit">Register Record</button>
+
+    </form>
+</section>
+
+
+<!-- Add or Update Attribute Value -->
+<section class="panel" style="max-width: none; margin-bottom: 1.5rem;">
+    <h2>Add or Update Attribute Value</h2>
+
+    {% if attributes %}
+
+        <form method="POST" action="{{ url_for('admin.eav_management') }}">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="entity_name" value="{{ selected_entity }}">
+            <input type="hidden" name="action" value="set_value">
+
+            <label for="record_id">Record ID</label>
+            <input
+                type="number"
+                id="record_id"
+                name="record_id"
+                min="1"
+                required
+                value="{{ record_id }}"
+                placeholder="Enter registered record ID"
+            >
+
+            <label for="attribute_name_value">Attribute</label>
+            <select
+                id="attribute_name_value"
+                name="attribute_name"
+                required
+            >
+                {% for attribute in attributes %}
+                    <option value="{{ attribute.attribute_name }}">
+                        {{ attribute.attribute_name }} ({{ attribute.data_type }})
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label for="attribute_value">Value</label>
+            <input
+                type="text"
+                id="attribute_value"
+                name="attribute_value"
+                required
+                placeholder="Enter attribute value"
+            >
+
+            <button type="submit">Save Value</button>
+
+        </form>
+
+    {% else %}
+
+        <p>No attributes have been created for this entity yet.</p>
+
+    {% endif %}
+</section>
+
+
+<!-- View Existing Attribute Values -->
+<section style="margin-bottom: 1.5rem;">
+
+    <h2>View Dynamic Attribute Values</h2>
+
+    <form method="GET" action="{{ url_for('admin.eav_management') }}">
+
+        <label for="view_record_id">Record ID</label>
+
+        <input
+            type="number"
+            id="view_record_id"
+            name="record_id"
+            min="1"
+            required
+            value="{{ record_id }}"
+            placeholder="Enter record ID"
+        >
+
+        <input
+            type="hidden"
+            name="entity_name"
+            value="{{ selected_entity }}"
+        >
+
+        <button type="submit">View Values</button>
+
+    </form>
+
+    {% if record_id %}
+
+        {% if values %}
+
+            <div class="table-scroll" style="margin-top: 1rem;">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Attribute</th>
+                            <th>Value</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in values %}
+
+                            <tr>
+                                <td>{{ item.attribute_name }}</td>
+                                <td>{{ item.attribute_value }}</td>
+
+                                <td>
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('admin.eav_management') }}"
+                                    >
+
+                                        <input
+                                            type="hidden"
+                                            name="csrf_token"
+                                            value="{{ csrf_token }}"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="entity_name"
+                                            value="{{ selected_entity }}"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="record_id"
+                                            value="{{ record_id }}"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="attribute_name"
+                                            value="{{ item.attribute_name }}"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="action"
+                                            value="delete_value"
+                                        >
+
+                                        <button type="submit">
+                                            Delete
+                                        </button>
+
+                                    </form>
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <p>No dynamic values found for this record.</p>
+
+        {% endif %}
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
