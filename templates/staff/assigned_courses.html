@@ -1,0 +1,51 @@
+
+{% extends "facilities/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2>Courses Assigned to Staff</h2>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <h4>{{ staff_member.full_name }}</h4>
+            <p>Email: {{ staff_member.email }}</p>
+            <p>Department: {{ staff_member.department }}</p>
+            <p>Job Title: {{ staff_member.job_title }}</p>
+        </div>
+    </div>
+
+    <h4 class="mt-4">Assigned Courses</h4>
+
+    {% if assigned_courses %}
+        <table class="table table-striped mt-3">
+            <thead>
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course Name</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for course in assigned_courses %}
+                <tr>
+                    <td>{{ course.course_code }}</td>
+                    <td>{{ course.course_name }}</td>
+                    <td>{{ course.description }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="alert alert-info mt-3">
+            No courses assigned to this staff member yet.
+        </div>
+    {% endif %}
+
+    <a href="{{ url_for('staff.staff_directory') }}"
+       class="btn btn-secondary mt-3">
+        Back to Staff Directory
+    </a>
+
+</div>
+{% endblock %}

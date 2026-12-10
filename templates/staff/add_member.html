@@ -4,6 +4,13 @@
 
 {% block content %}
     <p><a href="{{ url_for('admin.dashboard') }}">Back to Admin Dashboard</a></p>
+
+    <p>
+        <a href="{{ url_for('staff.staff_directory') }}"
+           style="display:inline-block; padding:10px 18px; background:#198754; color:white; text-decoration:none; border-radius:6px;">
+            View Staff Directory
+        </a>
+    </p>
     <h1>Add Staff Member</h1>
 
     {% for message in get_flashed_messages(category_filter=['staff_added']) %}

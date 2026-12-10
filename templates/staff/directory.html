@@ -1,61 +1,218 @@
+
 {% extends 'facilities/base.html' %}
 
 {% block title %}Staff Directory{% endblock %}
 
 {% block content %}
 
-<div class="container">
+<div class="directory-container">
 
-    <p>
-        <a href="{{ url_for('admin.dashboard') }}">Back to Admin Dashboard</a>
-    </p>
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1>Staff Directory</h1>
+            <p>View and manage university staff members.</p>
+        </div>
 
-    <h1>Staff Directory</h1>
-
-    <p>View all registered university staff members.</p>
-
-    <p>
-        <a href="{{ url_for('staff.add_staff_member') }}">
-            + Add New Staff Member
+        <a href="{{ url_for('staff.add_staff_member') }}"
+           class="add-button">
+            + Add Staff Member
         </a>
-    </p>
+    </div>
 
-    {% if staff_members %}
+    <!-- Staff Table -->
+    <div class="table-container">
 
-    <div class="panel">
+        <h2>University Staff Members</h2>
+
+        {% if staff_members %}
+
         <table>
+
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Full Name</th>
+                    <th>#</th>
+                    <th>Name</th>
                     <th>Email</th>
                     <th>Department</th>
-                    <th>Job Title</th>
+                    <th>Position</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
             <tbody>
-                {% for member in staff_members %}
+
+                {% for staff in staff_members %}
+
                 <tr>
-                    <td>{{ member.id }}</td>
-                    <td>{{ member.full_name }}</td>
-                    <td>{{ member.email }}</td>
-                    <td>{{ member.department }}</td>
-                    <td>{{ member.job_title }}</td>
+                    <td>{{ loop.index }}</td>
+
+                    <td>
+                        {{ staff.full_name|default('N/A') }}
+                    </td>
+
+                    <td>
+                        {{ staff.email|default('N/A') }}
+                    </td>
+
+                    <td>
+                        {{ staff.department|default('N/A') }}
+                    </td>
+
+                    <td>
+                        {{ staff.job_title|default('N/A') }}
+                    </td>
+                    <td>
+                    <a href="{{ url_for('staff.assign_courses', staff_id=staff.id) }}"
+                        class="add-button">
+                        Assign Courses
+                    </a>
+                    </td>
                 </tr>
+
                 {% endfor %}
+
             </tbody>
+
         </table>
+
+        {% else %}
+
+        <div class="empty-state">
+            <span>👥</span>
+            <h3>No Staff Members Found</h3>
+            <p>There are currently no staff members to display.</p>
+
+            <a href="{{ url_for('staff.add_staff_member') }}"
+               class="add-button">
+                Add Your First Staff Member
+            </a>
+        </div>
+
+        {% endif %}
+
     </div>
 
-    {% else %}
-
-    <div class="panel">
-        <p>No staff members have been added yet.</p>
+    <!-- Back to Dashboard -->
+    <div class="back-section">
+        <a href="{{ url_for('admin.dashboard') }}">
+            ← Back to Admin Dashboard
+        </a>
     </div>
-
-    {% endif %}
 
 </div>
+
+
+<style>
+
+.directory-container {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    color: #19365c;
+    font-size: 32px;
+}
+
+.page-header p {
+    color: #718096;
+}
+
+.add-button {
+    display: inline-block;
+    background: #19365c;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.add-button:hover {
+    background: #28578a;
+}
+
+.table-container {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    overflow-x: auto;
+}
+
+.table-container h2 {
+    color: #19365c;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #19365c;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #374151;
+}
+
+tr:hover {
+    background: #f5f7fa;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.empty-state span {
+    font-size: 45px;
+}
+
+.empty-state h3 {
+    color: #19365c;
+}
+
+.empty-state p {
+    color: #718096;
+}
+
+.back-section {
+    margin-top: 25px;
+}
+
+.back-section a {
+    color: #28578a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+</style>
 
 {% endblock %}
