@@ -1,0 +1,60 @@
+
+from flask import (
+    Blueprint, render_template, request,
+    redirect, url_for, session, flash, abort
+)
+from database import get_db_connection
+
+community = Blueprint("community", __name__, url_prefix="/community")
+
+
+@community.route("/announcements", methods=["GET"])
+def view_announcements():
+    if session.get("user_id") is None:
+        abort(403)
+
+    with get_db_connection() as connection:
+        cursor = connection.cursor(dictionary=True)
+        cursor.execute("""
+            SELECT *
+            FROM announcements
+            ORDER BY created_at DESC
+        """)
+        announcements = cursor.fetchall()
+        cursor.close()
+
+    return render_template(
+        "community/announcements.html",
+        announcements=announcements
+    )
+
+
+@community.route("/announcements/create", methods=["GET", "POST"])
+def create_announcement():
+    if session.get("user_id") is None:
+        abort(403)
+
+    if session.get("role") != "admin":
+        abort(403)
+
+    if request.method == "POST":
+        title = request.form.get("title", "").strip()
+        content = request.form.get("content", "").strip()
+
+        if not title or not content:
+            flash("Please enter both a title and announcement.", "error")
+            return redirect(url_for("community.create_announcement"))
+
+        with get_db_connection() as connection:
+            cursor = connection.cursor()
+            cursor.execute("""
+                INSERT INTO announcements (title, content, created_by)
+                VALUES (%s, %s, %s)
+            """, (title, content, session["user_id"]))
+            connection.commit()
+            cursor.close()
+
+        flash("Announcement created successfully!", "success")
+        return redirect(url_for("community.view_announcements"))
+
+    return render_template("community/create_announcements.html")
