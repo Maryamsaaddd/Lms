@@ -165,6 +165,7 @@ It defines the core database tables:
 - `staff_members`
 - `staff_courses`
 - `community_messages`
+- `announcements`
 
 To initialize the database, execute:
 
@@ -172,7 +173,7 @@ To initialize the database, execute:
 mysql -u root -p -D university_management -e "source sql/database_schema.sql"
 ```
 
-For an existing database, run this command again to add the `community_messages` table.
+For an existing database, run this command again to add the `community_messages` and `announcements` tables.
 
 **Important:**
 

@@ -15,3 +15,9 @@ instance/*.db
 
 # Operating system files
 .DS_Store
+# Python environment and secrets
+.env.*
+!.env.example
+
+# Python cache
+*.pyo
