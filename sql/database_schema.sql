@@ -1,3 +1,29 @@
+-- ============================================================
+-- University Management System
+-- Central Database Schema
+-- Database: university_management
+-- ============================================================
+--
+-- This file defines the six core relational tables.
+-- It is the authoritative schema for the application.
+--
+-- Sample data is maintained separately:
+--   - sql/courses.sql
+--   - sql/facilities_sample_data.sql
+--
+-- Previous schema definitions are preserved in:
+--   - sql/legacy/
+--
+-- NOTE:
+-- CREATE TABLE IF NOT EXISTS does not modify existing tables.
+-- ============================================================
+
+
+-- ============================================================
+-- 1. USERS
+-- Stores user accounts, credentials, and roles.
+-- ============================================================
+
 CREATE TABLE IF NOT EXISTS users (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
@@ -8,6 +34,11 @@ CREATE TABLE IF NOT EXISTS users (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 
+-- ============================================================
+-- 2. CLASSROOMS
+-- Stores classroom information and capacity.
+-- ============================================================
+
 CREATE TABLE IF NOT EXISTS classrooms (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -16,6 +47,11 @@ CREATE TABLE IF NOT EXISTS classrooms (
     UNIQUE KEY uq_classroom_name_location (name, location)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+
+-- ============================================================
+-- 3. CLASSROOM BOOKINGS
+-- Connects users with classroom reservations.
+-- ============================================================
 
 CREATE TABLE IF NOT EXISTS classroom_bookings (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -33,12 +69,26 @@ CREATE TABLE IF NOT EXISTS classroom_bookings (
         FOREIGN KEY (user_id)
         REFERENCES users(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+-- ============================================================
+-- 4. COURSES
+-- Stores university course information.
+-- ============================================================
+
 CREATE TABLE IF NOT EXISTS courses (
     id INT AUTO_INCREMENT PRIMARY KEY,
     course_code VARCHAR(20) NOT NULL UNIQUE,
     course_name VARCHAR(100) NOT NULL,
     description TEXT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+-- ============================================================
+-- 5. ENROLLMENTS
+-- Connects students with their enrolled courses.
+-- ============================================================
+
 CREATE TABLE IF NOT EXISTS enrollments (
     id INT AUTO_INCREMENT PRIMARY KEY,
     student_id INT NOT NULL,
@@ -58,6 +108,12 @@ CREATE TABLE IF NOT EXISTS enrollments (
         ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+
+-- ============================================================
+-- 6. STAFF MEMBERS
+-- Stores university staff information.
+-- ============================================================
+
 CREATE TABLE IF NOT EXISTS staff_members (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
@@ -66,3 +122,8 @@ CREATE TABLE IF NOT EXISTS staff_members (
     job_title VARCHAR(100) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+-- ============================================================
+-- END OF CENTRAL DATABASE SCHEMA
+-- ============================================================
