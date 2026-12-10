@@ -4,7 +4,7 @@
 -- Database: university_management
 -- ============================================================
 --
--- This file defines the six core relational tables.
+-- This file defines the core relational tables.
 -- It is the authoritative schema for the application.
 --
 -- Sample data is maintained separately:
@@ -139,4 +139,21 @@ CREATE TABLE IF NOT EXISTS staff_courses (
         FOREIGN KEY (course_id)
         REFERENCES courses(id)
         ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+-- ============================================================
+-- 7. COMMUNITY MESSAGES
+-- Stores messages shared with the student community.
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS community_messages (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    author_id INT NOT NULL,
+    body TEXT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_community_messages_created (created_at, id),
+    CONSTRAINT fk_community_message_author
+        FOREIGN KEY (author_id)
+        REFERENCES users(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
