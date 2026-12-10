@@ -155,7 +155,7 @@ The central database schema is maintained in:
 
 This is the authoritative schema file for the University Management System.
 
-It defines the six core database tables:
+It defines the core database tables:
 
 - `users`
 - `classrooms`
@@ -163,12 +163,17 @@ It defines the six core database tables:
 - `courses`
 - `enrollments`
 - `staff_members`
+- `staff_courses`
+- `community_messages`
+- `announcements`
 
 To initialize the database, execute:
 
 ```bash
-mysql -u root -p -D university_management < sql/database_schema.sql
+mysql -u root -p -D university_management -e "source sql/database_schema.sql"
 ```
+
+For an existing database, run this command again to add the `community_messages` and `announcements` tables.
 
 **Important:**
 

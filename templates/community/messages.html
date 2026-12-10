@@ -1,0 +1,20 @@
+{% extends 'facilities/base.html' %}
+
+{% block title %}Community Messages{% endblock %}
+
+{% block content %}
+<p><a href="{{ url_for('student.dashboard') }}">Student Dashboard</a></p>
+<h1>Community Messages</h1>
+
+{% for message in messages %}
+    <article class="panel community-message">
+        <h2>{{ message.author_name }}</h2>
+        <time datetime="{{ message.created_at.isoformat() }}">
+            {{ message.created_at.strftime('%d %b %Y, %H:%M') }}
+        </time>
+        <p>{{ message.body }}</p>
+    </article>
+{% else %}
+    <p>No community messages have been posted yet.</p>
+{% endfor %}
+{% endblock %}
