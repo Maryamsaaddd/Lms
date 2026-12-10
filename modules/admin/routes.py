@@ -38,6 +38,10 @@ def require_admin():
     return None
 
 
+# ==========================================
+# ADMIN DASHBOARD
+# ==========================================
+
 @admin.route('/dashboard')
 def dashboard():
 
@@ -47,12 +51,39 @@ def dashboard():
     if session.get('role') != 'admin':
         return redirect(url_for('facilities.classrooms'))
 
-    return render_template('dashboard.html')
+    return render_template(
+        'dashboard.html',
+        total_classrooms=0,
+        total_users=0,
+        total_bookings=0
+    )
 
+
+# ==========================================
+# STAFF DIRECTORY
+# ==========================================
+
+@admin.route('/staff')
+def staff_directory():
+
+    if 'user_id' not in session:
+        return redirect(url_for('authentication.login'))
+
+    if session.get('role') != 'admin':
+        return redirect(url_for('facilities.classrooms'))
+
+    return render_template(
+        'staff/directory.html',
+        staff_members=[]
+    )
+
+
+# ==========================================
+# EAV MANAGEMENT
+# ==========================================
 
 def _render_eav_page(entity_name, record_id, csrf_token):
 
-    # Retrieve attributes belonging to the selected entity type.
     with get_db_connection() as connection:
         cursor = connection.cursor(dictionary=True)
 
@@ -75,7 +106,6 @@ def _render_eav_page(entity_name, record_id, csrf_token):
         attributes = cursor.fetchall()
         cursor.close()
 
-    # Retrieve values if a record ID was supplied.
     values = []
 
     if record_id and record_id.isdigit():
@@ -99,20 +129,17 @@ def _render_eav_page(entity_name, record_id, csrf_token):
 @admin.route('/admin/eav', methods=['GET', 'POST'])
 def eav_management():
 
-    # Require administrator access.
     response = require_admin()
 
     if response:
         return response
 
-    # Generate CSRF token.
     csrf_token = session.get('eav_csrf_token')
 
     if csrf_token is None:
         csrf_token = token_urlsafe(32)
         session['eav_csrf_token'] = csrf_token
 
-    # Read GET and POST parameters explicitly.
     if request.method == 'POST':
         entity_name = request.form.get('entity_name', 'users')
         record_id = request.form.get('record_id', '').strip()
@@ -120,13 +147,11 @@ def eav_management():
         entity_name = request.args.get('entity_name', 'users')
         record_id = request.args.get('record_id', '').strip()
 
-    # Validate entity.
     try:
         EAVModel.validate_entity_name(entity_name)
     except ValueError:
         abort(400, description="Invalid LMS entity type.")
 
-    # Display page.
     if request.method == 'GET':
         return _render_eav_page(
             entity_name,
@@ -134,7 +159,6 @@ def eav_management():
             csrf_token
         )
 
-    # Validate CSRF token.
     supplied_token = request.form.get('csrf_token', '')
 
     if not compare_digest(
@@ -150,7 +174,6 @@ def eav_management():
 
     try:
 
-        # Create a dynamic attribute.
         if action == 'create_attribute':
 
             attribute_name = request.form.get(
@@ -177,7 +200,6 @@ def eav_management():
                 "success"
             )
 
-        # Register an existing LMS record.
         elif action == 'register_entity':
 
             record_id = request.form.get(
@@ -195,7 +217,6 @@ def eav_management():
                 "success"
             )
 
-        # Add or update a dynamic attribute value.
         elif action == 'set_value':
 
             record_id = request.form.get(
@@ -216,8 +237,6 @@ def eav_management():
             if not attribute_name:
                 raise ValueError("Please select an attribute.")
 
-            # Verify that the selected attribute belongs
-            # to the selected entity type.
             with get_db_connection() as connection:
                 cursor = connection.cursor(dictionary=True)
 
@@ -255,7 +274,6 @@ def eav_management():
                 "success"
             )
 
-        # Delete a dynamic attribute value.
         elif action == 'delete_value':
 
             record_id = request.form.get(
@@ -303,7 +321,6 @@ def eav_management():
         else:
             raise
 
-    # Redirect after POST to prevent duplicate submissions.
     return redirect(
         url_for(
             'admin.eav_management',

@@ -123,7 +123,20 @@ CREATE TABLE IF NOT EXISTS staff_members (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE IF NOT EXISTS staff_courses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    staff_id INT NOT NULL,
+    course_id INT NOT NULL,
 
--- ============================================================
--- END OF CENTRAL DATABASE SCHEMA
--- ============================================================
+    UNIQUE KEY uq_staff_course (staff_id, course_id),
+
+    CONSTRAINT fk_staff_course_staff
+        FOREIGN KEY (staff_id)
+        REFERENCES staff_members(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_staff_course_course
+        FOREIGN KEY (course_id)
+        REFERENCES courses(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

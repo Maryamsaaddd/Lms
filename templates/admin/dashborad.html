@@ -1,3 +1,4 @@
+
 {% extends 'facilities/base.html' %}
 
 {% block title %}Admin Dashboard{% endblock %}
@@ -6,64 +7,109 @@
 
 <div class="admin-container">
 
+    <!-- Welcome Section -->
     <div class="welcome">
         <h1>Admin Dashboard</h1>
-        <p>Manage your University Management System</p>
+        <p>Manage your University Management System.</p>
     </div>
 
+    <!-- Statistics -->
     <div class="stats-grid">
 
         <div class="stat-card">
             <span>🏫</span>
             <h3>Total Classrooms</h3>
-            <h2>{{ total_classrooms }}</h2>
+            <h2>{{ total_classrooms|default(0) }}</h2>
         </div>
 
         <div class="stat-card">
             <span>👥</span>
             <h3>Registered Users</h3>
-            <h2>{{ total_users }}</h2>
+            <h2>{{ total_users|default(0) }}</h2>
         </div>
 
         <div class="stat-card">
             <span>📅</span>
             <h3>Total Bookings</h3>
-            <h2>{{ total_bookings }}</h2>
+            <h2>{{ total_bookings|default(0) }}</h2>
         </div>
 
     </div>
 
-    <div class="admin-actions">
-        <h2>Management</h2>
+    <!-- Management Sections -->
+    <div class="management-section">
+
+        <h2>University Management</h2>
 
         <div class="action-grid">
 
+            <!-- Facilities -->
             <div class="action-card">
-                <h3>🏫 Classrooms</h3>
-                <p>View and manage available classrooms.</p>
-                <a href="{{ url_for('facilities.classrooms') }}">
-                    Manage Classrooms →
+                <h3>🏫 Facilities Management</h3>
+                <p>Manage classrooms and monitor classroom bookings.</p>
+
+                <a href="{{ url_for('facilities.classrooms') }}"
+                   class="btn btn-primary">
+                    Manage Facilities →
                 </a>
             </div>
 
+            <!-- Curriculum -->
             <div class="action-card">
-                <h3>📅 Bookings</h3>
-                <p>Monitor classroom reservations.</p>
-                <a href="{{ url_for('facilities.classrooms') }}">
-                    View Bookings →
+                <h3>📚 Curriculum Management</h3>
+                <p>View available courses and manage the university curriculum.</p>
+
+                <a href="/curriculum" class="btn btn-primary">
+                    View Courses →
+                </a>
+            </div>
+
+            <!-- Staff -->
+            <div class="action-card">
+                <h3>👨‍🏫 Staff Management</h3>
+                <p>Manage university staff members, their information and course assignments.</p>
+
+                <div class="staff-buttons">
+
+                    <a href="{{ url_for('staff.add_staff_member') }}"
+                       class="btn btn-primary">
+                        + Add Staff Member
+                    </a>
+
+                    <a href="{{ url_for('admin.staff_directory') }}"
+                       class="btn btn-secondary">
+                        View Staff Directory →
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Community -->
+            <div class="action-card">
+                <h3>🌍 Community Management</h3>
+                <p>Manage university community activities and services.</p>
+
+                <a href="/community" class="btn btn-primary">
+                    Manage Community →
                 </a>
             </div>
 
         </div>
+
     </div>
 
 </div>
 
 <style>
+
 .admin-container {
     max-width: 1150px;
-    margin: 45px auto;
+    margin: 40px auto;
     padding: 20px;
+}
+
+.welcome {
+    margin-bottom: 30px;
 }
 
 .welcome h1 {
@@ -73,13 +119,14 @@
 
 .welcome p {
     color: #718096;
+    font-size: 16px;
 }
 
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
-    margin: 35px 0;
+    margin: 30px 0;
 }
 
 .stat-card {
@@ -103,8 +150,9 @@
     font-size: 32px;
 }
 
-.admin-actions h2 {
+.management-section h2 {
     color: #19365c;
+    margin-bottom: 20px;
 }
 
 .action-grid {
@@ -126,21 +174,46 @@
 
 .action-card p {
     color: #718096;
+    line-height: 1.6;
 }
 
-.action-card a {
+.staff-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.btn {
     display: inline-block;
-    margin-top: 12px;
-    color: #28578a;
-    font-weight: bold;
+    padding: 11px 17px;
+    border-radius: 7px;
     text-decoration: none;
+    font-weight: bold;
+    margin-top: 12px;
 }
 
-@media(max-width:700px) {
-    .stats-grid, .action-grid {
+.btn-primary {
+    background: #19365c;
+    color: white;
+}
+
+.btn-secondary {
+    background: #e8eef6;
+    color: #19365c;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 700px) {
+    .stats-grid,
+    .action-grid {
         grid-template-columns: 1fr;
     }
 }
+
 </style>
 
 {% endblock %}
