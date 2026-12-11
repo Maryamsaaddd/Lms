@@ -1,29 +1,20 @@
-
-{% extends "facilities/base.html" %}
-
+{% extends 'facilities/base.html' %}
+{% block title %}Announcements | UMS{% endblock %}
 {% block content %}
-<div class="container mt-4">
-    <h2>University Announcements</h2>
-
-    {% if session.get("role") == "admin" %}
-        <a href="{{ url_for('community.create_announcement') }}"
-           class="btn btn-primary mb-3">
-            Create Announcement
-        </a>
-    {% endif %}
-
-    {% for announcement in announcements %}
-        <div class="card mb-3">
-            <div class="card-body">
-                <h5 class="card-title">{{ announcement.title }}</h5>
-                <p class="card-text">{{ announcement.content }}</p>
-                <small class="text-muted">
-                    Published: {{ announcement.created_at }}
-                </small>
-            </div>
-        </div>
-    {% else %}
-        <p>No announcements available yet.</p>
-    {% endfor %}
-</div>
+<section class="page-heading">
+    <p class="eyebrow">Community</p>
+    <h1>University announcements</h1>
+    <p>University updates and important notices.</p>
+    {% if session.get('role') == 'admin' %}<div class="page-actions"><a class="button" href="{{ url_for('community.create_announcement') }}">Create announcement</a></div>{% endif %}
+</section>
+{% for announcement in announcements %}
+<article class="panel">
+    <p class="eyebrow">University notice</p>
+    <h2>{{ announcement.title }}</h2>
+    <p>{{ announcement.content }}</p>
+    <small>Published: {{ announcement.created_at }}</small>
+</article>
+{% else %}
+<div class="empty-state"><h2>No announcements yet</h2><p>New university notices will appear here.</p></div>
+{% endfor %}
 {% endblock %}

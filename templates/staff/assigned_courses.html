@@ -1,51 +1,18 @@
-
-{% extends "facilities/base.html" %}
-
+{% extends 'facilities/base.html' %}
+{% block title %}Assigned Courses | UMS{% endblock %}
 {% block content %}
-<div class="container mt-4">
-
-    <h2>Courses Assigned to Staff</h2>
-
-    <div class="card mt-3">
-        <div class="card-body">
-            <h4>{{ staff_member.full_name }}</h4>
-            <p>Email: {{ staff_member.email }}</p>
-            <p>Department: {{ staff_member.department }}</p>
-            <p>Job Title: {{ staff_member.job_title }}</p>
-        </div>
-    </div>
-
-    <h4 class="mt-4">Assigned Courses</h4>
-
-    {% if assigned_courses %}
-        <table class="table table-striped mt-3">
-            <thead>
-                <tr>
-                    <th>Course Code</th>
-                    <th>Course Name</th>
-                    <th>Description</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for course in assigned_courses %}
-                <tr>
-                    <td>{{ course.course_code }}</td>
-                    <td>{{ course.course_name }}</td>
-                    <td>{{ course.description }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    {% else %}
-        <div class="alert alert-info mt-3">
-            No courses assigned to this staff member yet.
-        </div>
-    {% endif %}
-
-    <a href="{{ url_for('staff.staff_directory') }}"
-       class="btn btn-secondary mt-3">
-        Back to Staff Directory
-    </a>
-
-</div>
+<section class="page-heading"><p class="eyebrow">Staff management</p><h1>Assigned courses</h1><p>Courses linked to {{ staff_member.full_name }}.</p></section>
+<section class="panel">
+    <h2>{{ staff_member.full_name }}</h2>
+    <p>{{ staff_member.email }} · {{ staff_member.department }} · {{ staff_member.job_title }}</p>
+</section>
+{% if assigned_courses %}
+<div class="table-container"><table>
+    <thead><tr><th scope="col">Course code</th><th scope="col">Course name</th><th scope="col">Description</th></tr></thead>
+    <tbody>{% for course in assigned_courses %}<tr><th scope="row">{{ course.course_code }}</th><td>{{ course.course_name }}</td><td>{{ course.description or '' }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}
+<div class="empty-state"><h2>No assigned courses</h2><p>There are no courses assigned to this staff member yet.</p></div>
+{% endif %}
+<p class="page-actions"><a class="button" href="{{ url_for('staff.assign_courses', staff_id=staff_member.id) }}">Edit assignments</a><a class="button secondary" href="{{ url_for('staff.staff_directory') }}">Back to staff directory</a></p>
 {% endblock %}

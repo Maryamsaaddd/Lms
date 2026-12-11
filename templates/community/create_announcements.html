@@ -1,41 +1,42 @@
-
 {% extends "facilities/base.html" %}
 
+{% block title %}Create Announcement | UMS{% endblock %}
+
 {% block content %}
-<div class="container mt-4">
-    <h2>Create Announcement</h2>
+<section class="page-heading">
+    <p class="eyebrow">Community</p>
+    <h1>Create announcement</h1>
+    <p>Publish a notice for the university community.</p>
+</section>
 
+<section class="panel">
     <form method="POST" action="{{ url_for('community.create_announcement') }}">
-        <div class="mb-3">
-            <label for="title" class="form-label">Announcement Title</label>
-            <input
-                type="text"
-                class="form-control"
-                id="title"
-                name="title"
-                required
-            >
+
+        <label for="title">Announcement title</label>
+        <input
+            type="text"
+            id="title"
+            name="title"
+            required
+        >
+
+        <label for="content">Announcement content</label>
+        <textarea
+            id="content"
+            name="content"
+            rows="5"
+            required
+        ></textarea>
+
+        <div class="form-row">
+            <button type="submit">Publish announcement</button>
+
+            <a href="{{ url_for('community.view_announcements') }}"
+               class="button secondary">
+                Cancel
+            </a>
         </div>
 
-        <div class="mb-3">
-            <label for="content" class="form-label">Announcement Content</label>
-            <textarea
-                class="form-control"
-                id="content"
-                name="content"
-                rows="5"
-                required
-            ></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary">
-            Publish Announcement
-        </button>
-
-        <a href="{{ url_for('community.view_announcements') }}"
-           class="btn btn-secondary">
-            Cancel
-        </a>
     </form>
-</div>
+</section>
 {% endblock %}

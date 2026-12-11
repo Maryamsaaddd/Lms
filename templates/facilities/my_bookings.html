@@ -1,89 +1,20 @@
-<!DOCTYPE html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Bookings</title>
-    <style>
-        * { box-sizing: border-box; font-family: Arial, sans-serif; }
-        body { margin: 0; background: #f3f5fa; color: #263449; }
-        header {
-            background: #192f50; color: white; padding: 22px 7%;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        header a { color: white; text-decoration: none; margin-left: 20px; }
-        main { max-width: 1150px; margin: 45px auto; padding: 0 20px; }
-        h1 { font-size: 34px; margin-bottom: 8px; }
-        .subtitle { color: #718096; margin-bottom: 30px; }
-        .panel {
-            background: white; border-radius: 12px; padding: 25px;
-            box-shadow: 0 3px 15px rgba(0,0,0,.06);
-            overflow-x: auto;
-        }
-        table { width: 100%; border-collapse: collapse; min-width: 550px; }
-        th { background: #e9eef7; color: #192f50; text-align: left; padding: 17px; }
-        td { padding: 18px 17px; border-bottom: 1px solid #e5e9f0; }
-        tr:last-child td { border-bottom: none; }
-        .status {
-            background: #e1f5e9; color: #237345;
-            padding: 7px 12px; border-radius: 20px; font-size: 13px;
-        }
-        .button {
-            display: inline-block; margin-top: 22px;
-            background: #244d7d; color: white;
-            padding: 12px 18px; border-radius: 6px;
-            text-decoration: none;
-        }
-        footer { text-align: center; padding: 30px; color: #718096; }
-    </style>
-</head>
-<body>
-<header>
-    <strong>University Management System</strong>
-    <nav>
-        <a href="{{ url_for('home') }}">Dashboard</a>
-        <a href="{{ url_for('facilities.classrooms') }}">Classrooms</a>
-        <a href="{{ url_for('authentication.logout') }}">Logout</a>
-    </nav>
-</header>
-
-<main>
-    <h1>My Bookings</h1>
-    <p class="subtitle">Manage and review your classroom reservations.</p>
-
-    <div class="panel">
-        {% if bookings %}
-        <table>
-            <thead>
-                <tr>
-                    <th>Classroom</th>
-                    <th>Location</th>
-                    <th>Date & Time</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for booking in bookings %}
-                <tr>
-                    <td><strong>{{ booking.name }}</strong></td>
-                    <td>{{ booking.location }}</td>
-                    <td>{{ booking.starts_at }}</td>
-                    <td><span class="status">Confirmed</span></td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-        {% else %}
-            <p>You haven't made any classroom bookings yet.</p>
-        {% endif %}
-    </div>
-
-    <a class="button" href="{{ url_for('facilities.classrooms') }}">
-        + Make a Booking
-    </a>
-</main>
-
-<footer>University Management System © 2026</footer>
-</body>
-</html>
+{% extends 'facilities/base.html' %}
+{% block title %}My Bookings | UMS{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Facilities</p>
+    <h1>My bookings</h1>
+    <p>Review your classroom reservations.</p>
+</section>
+{% if bookings %}
+<div class="table-container">
+    <table>
+        <thead><tr><th scope="col">Classroom</th><th scope="col">Location</th><th scope="col">Date and time</th><th scope="col">Status</th></tr></thead>
+        <tbody>{% for booking in bookings %}<tr><th scope="row">{{ booking.name }}</th><td>{{ booking.location }}</td><td>{{ booking.starts_at }}</td><td><span class="flash success">Confirmed</span></td></tr>{% endfor %}</tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state"><h2>No bookings yet</h2><p>Your classroom reservations will appear here.</p></div>
+{% endif %}
+<p class="page-actions"><a class="button" href="{{ url_for('facilities.classrooms') }}">Make a booking</a></p>
+{% endblock %}

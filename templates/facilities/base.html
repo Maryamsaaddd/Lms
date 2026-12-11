@@ -3,18 +3,46 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}{% endblock %} | University Management System</title>
+    <title>{% block title %}University Management System{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='facilities.css') }}">
 </head>
 <body>
     <header class="site-header">
-        <p>University Management System</p>
-        <nav aria-label="Facilities">
+        <a class="brand" href="{{ url_for('home') }}">
+            <span class="brand-mark" aria-hidden="true">UM</span>
+            University Management System
+        </a>
+        {% if session.get('user_id') %}
+        <nav aria-label="Main navigation">
+            <a href="{{ url_for('home') }}">Dashboard</a>
             <a href="{{ url_for('facilities.classrooms') }}">Classrooms</a>
+            <a href="{{ url_for('facilities.my_bookings') }}">My Bookings</a>
+            <a href="{{ url_for('curriculum.course_catalog') }}">Courses</a>
+            {% if session.get('role') == 'student' %}
+                <a href="{{ url_for('curriculum.my_courses') }}">My Courses</a>
+                <a href="{{ url_for('community.view_messages') }}">Community</a>
+            {% endif %}
+            <a href="{{ url_for('community.view_announcements') }}">Announcements</a>
+            {% if session.get('role') == 'admin' %}
+                <a href="{{ url_for('staff.staff_directory') }}">Staff</a>
+                <a href="{{ url_for('admin.eav_management') }}">EAV</a>
+            {% endif %}
+            <a href="{{ url_for('authentication.logout') }}">Sign out</a>
         </nav>
+        {% endif %}
     </header>
     <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-list" role="status" aria-live="polite">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category if category in ['success', 'error'] else '' }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
         {% block content %}{% endblock %}
     </main>
+    <footer>University Management System</footer>
 </body>
 </html>
