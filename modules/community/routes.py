@@ -59,17 +59,40 @@ def create_announcement():
     return render_template("community/create_announcements.html")
 
 
-@community.route("/messages")
+@community.route("/messages", methods=["GET", "POST"])
 def view_messages():
     if session.get("user_id") is None:
         return redirect(url_for("authentication.login"))
+
     if session.get("role") != "student":
         abort(403)
+
+    if request.method == "POST":
+        body = request.form.get("body", "").strip()
+
+        if not body:
+            flash("Please enter a message before posting.", "error")
+            return redirect(url_for("community.view_messages"))
+
+        with get_db_connection() as connection:
+            cursor = connection.cursor()
+
+            cursor.execute("""
+                INSERT INTO community_messages (author_id, body)
+                VALUES (%s, %s)
+            """, (session["user_id"], body))
+
+            connection.commit()
+            cursor.close()
+
+        flash("Your message has been posted successfully!", "success")
+        return redirect(url_for("community.view_messages"))
 
     with get_db_connection() as connection:
         with connection.cursor(dictionary=True) as cursor:
             cursor.execute("""
-                SELECT messages.body, messages.created_at, users.full_name AS author_name
+                SELECT messages.body, messages.created_at,
+                       users.full_name AS author_name
                 FROM community_messages AS messages
                 JOIN users ON users.id = messages.author_id
                 ORDER BY messages.created_at DESC, messages.id DESC
