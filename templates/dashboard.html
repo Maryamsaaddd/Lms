@@ -1,75 +1,99 @@
 {% extends 'facilities/base.html' %}
 
-{% block title %}Admin Dashboard{% endblock %}
+{% block title %}{{ 'Admin' if session.get('role') == 'admin' else 'Student' }} Dashboard | UMS{% endblock %}
 
 {% block content %}
 
-<div class="container mt-5">
+<section class="page-heading">
+    <p class="eyebrow">University services</p>
+    <h1>{{ 'Administrator' if session.get('role') == 'admin' else 'Student' }} Dashboard</h1>
+    <p>Manage your university services from one place.</p>
+</section>
 
-    <div class="mb-4">
-        <h2>Admin Dashboard</h2>
-        <p class="text-muted">
-            Manage university facilities, staff, curriculum, and community activities.
-        </p>
-    </div>
+{% if session.get('role') == 'admin' %}
 
-    <div class="row g-4">
+<section class="grid" aria-label="Admin tools">
 
-        <!-- Facilities -->
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0 p-4 h-100">
-                <h4>Facilities Management</h4>
-                <p class="text-muted">
-                    Manage classrooms and monitor classroom bookings.
-                </p>
-                <a href="{{ url_for('facilities.classrooms') }}"
-                   class="btn btn-primary mt-auto">
-                    Manage Facilities
-                </a>
-            </div>
+    <article class="card dashboard-card">
+        <h2>Facilities</h2>
+        <p>Browse classrooms and review reservations.</p>
+        <a class="button" href="{{ url_for('facilities.classrooms') }}">Manage facilities</a>
+    </article>
+
+    <article class="card dashboard-card">
+        <h2>Curriculum</h2>
+        <p>Review courses available in the catalog.</p>
+        <a class="button" href="{{ url_for('curriculum.course_catalog') }}">View course catalog</a>
+    </article>
+
+    <article class="card dashboard-card">
+        <h2>Staff</h2>
+        <p>Maintain the staff directory and course assignments.</p>
+        <div class="page-actions">
+            <a class="button" href="{{ url_for('staff.staff_directory') }}">Staff directory</a>
+            <a class="button secondary" href="{{ url_for('staff.add_staff_member') }}">Add staff</a>
         </div>
+    </article>
 
-        <!-- Curriculum -->
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0 p-4 h-100">
-                <h4>Curriculum Management</h4>
-                <p class="text-muted">
-                    View available courses and manage the university curriculum.
-                </p>
-                <a href="{{ url_for('curriculum.course_catalog') }}"
-                   class="btn btn-primary mt-auto">
-                    View Courses
-                </a>
-            </div>
+    <article class="card dashboard-card">
+        <h2>Community and announcements</h2>
+        <p>Read published notices or share an update with the university.</p>
+        <div class="page-actions">
+            <a class="button" href="{{ url_for('community.view_announcements') }}">Announcements</a>
+            <a class="button secondary" href="{{ url_for('community.create_announcement') }}">Create announcement</a>
         </div>
+    </article>
 
-        <!-- Staff -->
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0 p-4 h-100">
-                <h4>Staff Management</h4>
-                <p class="text-muted">
-                    Manage university staff and their information.
-                </p>
-                {% if session.get('role') == 'admin' %}
-                    <a href="{{ url_for('staff.add_staff_member') }}"
-                       class="btn btn-primary mt-auto">
-                        Add Staff Member
-                    </a>
-                {% endif %}
-            </div>
-        </div>
+    <article class="card dashboard-card">
+        <h2>Dynamic attributes</h2>
+        <p>Manage EAV attributes and values for supported records.</p>
+        <a class="button" href="{{ url_for('admin.eav_management') }}">Open EAV management</a>
+    </article>
 
-        <!-- Community -->
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0 p-4 h-100">
-                <h4>Community</h4>
-                <p class="text-muted">
-                    Manage university community activities and services.
-                </p>
-            </div>
-        </div>
+</section>
 
-    </div>
-</div>
+{% else %}
+
+<section class="grid" aria-label="Student services">
+
+    <article class="card dashboard-card">
+        <h2>Course catalog</h2>
+        <p>Explore courses and manage your enrollment.</p>
+        <a class="button" href="{{ url_for('curriculum.course_catalog') }}">Browse courses</a>
+    </article>
+
+    <article class="card dashboard-card">
+        <h2>My courses</h2>
+        <p>See the courses you are enrolled in.</p>
+        <a class="button" href="{{ url_for('curriculum.my_courses') }}">View my courses</a>
+    </article>
+
+    <article class="card dashboard-card">
+        <h2>Classrooms</h2>
+        <p>Find and reserve a classroom.</p>
+        <a class="button" href="{{ url_for('facilities.classrooms') }}">Browse classrooms</a>
+    </article>
+
+    <article class="card dashboard-card">
+        <h2>My bookings</h2>
+        <p>Review your classroom reservations.</p>
+        <a class="button" href="{{ url_for('facilities.my_bookings') }}">View bookings</a>
+    </article>
+
+    <article class="card dashboard-card">
+        <h2>Announcements</h2>
+        <p>Read university notices and updates.</p>
+        <a class="button" href="{{ url_for('community.view_announcements') }}">View announcements</a>
+    </article>
+
+    <article class="card dashboard-card">
+        <h2>Community messages</h2>
+        <p>Share a message with the student community.</p>
+        <a class="button" href="{{ url_for('community.view_messages') }}">Open community</a>
+    </article>
+
+</section>
+
+{% endif %}
 
 {% endblock %}

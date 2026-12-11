@@ -1,66 +1,24 @@
-
-{% extends "facilities/base.html" %}
-
+{% extends 'facilities/base.html' %}
+{% block title %}Assign Courses | UMS{% endblock %}
 {% block content %}
-<div class="container mt-4">
-
-    <h2>Assign Courses to Staff</h2>
-
-    <div class="card mt-3">
-        <div class="card-body">
-            <h4>{{ staff_member.full_name }}</h4>
-            <p>Email: {{ staff_member.email }}</p>
-            <p>Department: {{ staff_member.department }}</p>
+<section class="page-heading"><p class="eyebrow">Staff management</p><h1>Assign courses</h1><p>Choose the courses assigned to {{ staff_member.full_name }}.</p></section>
+<section class="panel">
+    <h2>{{ staff_member.full_name }}</h2>
+    <p class="muted">{{ staff_member.email }} · {{ staff_member.department }}</p>
+</section>
+<form class="panel" method="post" action="{{ url_for('staff.assign_courses', staff_id=staff_member.id) }}">
+    <h2>Available courses</h2>
+    {% if courses %}
+        {% for course in courses %}
+        <div class="form-check">
+            <input type="checkbox" name="course_ids" value="{{ course.id }}" id="course{{ course.id }}" {% if course.id in assigned_course_ids %}checked{% endif %}>
+            <label for="course{{ course.id }}"><strong>{{ course.course_code }} · {{ course.course_name }}</strong><small>{{ course.description or '' }}</small></label>
         </div>
-    </div>
-
-    <form method="POST" class="mt-4">
-
-        <h4>Select Courses</h4>
-
-        {% if courses %}
-            {% for course in courses %}
-                <div class="form-check mb-3">
-                    <input
-                        class="form-check-input"
-                        type="checkbox"
-                        name="course_ids"
-                        value="{{ course.id }}"
-                        id="course{{ course.id }}"
-                        {% if course.id in assigned_course_ids %}
-                            checked
-                        {% endif %}
-                    >
-
-                    <label
-                        class="form-check-label"
-                        for="course{{ course.id }}"
-                    >
-                        <strong>{{ course.course_code }}</strong>
-                        - {{ course.course_name }}
-
-                        <br>
-                        <small>{{ course.description }}</small>
-                    </label>
-                </div>
-            {% endfor %}
-
-            <button type="submit" class="btn btn-primary mt-3">
-                Save Assigned Courses
-            </button>
-
-        {% else %}
-            <div class="alert alert-info">
-                No courses are available.
-            </div>
-        {% endif %}
-
-    </form>
-
-    <a href="{{ url_for('staff.staff_directory') }}"
-       class="btn btn-secondary mt-3">
-        Back to Staff Directory
-    </a>
-
-</div>
+        {% endfor %}
+        <button type="submit">Save course assignments</button>
+    {% else %}
+        <div class="empty-state"><p>No courses are available.</p></div>
+    {% endif %}
+</form>
+<p><a href="{{ url_for('staff.staff_directory') }}">Back to staff directory</a></p>
 {% endblock %}

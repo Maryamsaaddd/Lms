@@ -1,96 +1,13 @@
 {% extends 'facilities/base.html' %}
-
-{% block title %}Student Dashboard{% endblock %}
-
+{% block title %}Student Dashboard | UMS{% endblock %}
 {% block content %}
-
-<div class="container mt-5">
-
-    <div class="mb-4">
-        <h2>Student Dashboard</h2>
-        <p class="text-muted">
-            Manage your university courses and classroom activities.
-        </p>
-    </div>
-
-    <div class="row g-4">
-
-        <!-- Course Catalog -->
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0 p-4 h-100">
-                <h4>Course Catalog</h4>
-                <p class="text-muted">
-                    Explore available university courses and enroll in the courses you want to study.
-                </p>
-                <a href="{{ url_for('curriculum.course_catalog') }}"
-                   class="btn btn-primary mt-auto">
-                    View Courses
-                </a>
-            </div>
-        </div>
-
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0 p-4 h-100">
-                <h4>My Courses</h4>
-                <a href="{{ url_for('curriculum.my_courses') }}"
-                   class="btn btn-primary mt-auto">
-                    View Enrolled Courses
-                </a>
-            </div>
-        </div>
-
-        <!-- Available Classrooms -->
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0 p-4 h-100">
-                <h4>Available Classrooms</h4>
-                <p class="text-muted">
-                    Browse classrooms and find a suitable space.
-                </p>
-                <a href="{{ url_for('facilities.classrooms') }}"
-                   class="btn btn-primary mt-auto">
-                    Browse Classrooms
-                </a>
-            </div>
-        </div>
-
-        <!-- My Bookings -->
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0 p-4 h-100">
-                <h4>My Bookings</h4>
-                <p class="text-muted">
-                    Check your reservations and booking status.
-                </p>
-                <a href="{{ url_for('facilities.my_bookings') }}"
-                   class="btn btn-primary mt-auto">
-                    View Bookings
-                </a>
-            </div>
-        </div>
-
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0 p-4 h-100">
-                <h4>University Announcements</h4>
-                <p class="text-muted">
-                    Stay updated with the latest university news and important notices.
-                </p>
-                <a href="{{ url_for('community.view_announcements') }}"
-                   class="btn btn-primary mt-auto">
-                    View Announcements
-                </a>
-            </div>
-        </div>
-
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0 p-4 h-100">
-                <h4>Community Messages</h4>
-                <a href="{{ url_for('community.view_messages') }}"
-                   class="btn btn-primary mt-auto">
-                    View Community Messages
-                </a>
-            </div>
-        </div>
-
-    </div>
-</div>
-
+<section class="page-heading"><p class="eyebrow">University services</p><h1>Student dashboard</h1><p>Access your courses, facilities, and university community.</p></section>
+<section class="grid" aria-label="Student services">
+    <article class="card dashboard-card"><h2>Course catalog</h2><p>Explore courses and manage your enrollment.</p><a class="button" href="{{ url_for('curriculum.course_catalog') }}">Browse courses</a></article>
+    <article class="card dashboard-card"><h2>My courses</h2><p>See the courses you are enrolled in.</p><a class="button" href="{{ url_for('curriculum.my_courses') }}">View my courses</a></article>
+    <article class="card dashboard-card"><h2>Classrooms</h2><p>Find and reserve a classroom.</p><a class="button" href="{{ url_for('facilities.classrooms') }}">Browse classrooms</a></article>
+    <article class="card dashboard-card"><h2>My bookings</h2><p>Review your classroom reservations.</p><a class="button" href="{{ url_for('facilities.my_bookings') }}">View bookings</a></article>
+    <article class="card dashboard-card"><h2>Announcements</h2><p>Read university notices and updates.</p><a class="button" href="{{ url_for('community.view_announcements') }}">View announcements</a></article>
+    <article class="card dashboard-card"><h2>Community messages</h2><p>Share a message with the student community.</p><a class="button" href="{{ url_for('community.view_messages') }}">Open community</a></article>
+</section>
 {% endblock %}

@@ -3,8 +3,11 @@
 {% block title %}My Courses{% endblock %}
 
 {% block content %}
-<p><a href="{{ url_for('student.dashboard') }}">Student Dashboard</a></p>
-<h1>My Courses</h1>
+<section class="page-heading">
+    <p class="eyebrow">Curriculum</p>
+    <h1>My courses</h1>
+    <p>Review your current course enrollments.</p>
+</section>
 
 {% if courses %}
     <div class="table-scroll">
@@ -14,14 +17,16 @@
                     <th scope="col">Course Code</th>
                     <th scope="col">Course Name</th>
                     <th scope="col">Description</th>
+                    <th scope="col">Action</th>
                 </tr>
             </thead>
             <tbody>
                 {% for course in courses %}
-                    <tr>
-                        <th scope="row">{{ course.course_code }}</th>
-                        <td>{{ course.course_name }}</td>
-                        <td>{{ course.description or '' }}</td>
+                <tr>
+                    <th scope="row">{{ course.course_code }}</th>
+                    <td>{{ course.course_name }}</td>
+                    <td>{{ course.description or '' }}</td>
+                    <td><form method="post" action="{{ url_for('curriculum.unenroll', course_id=course.id) }}"><button class="button danger" type="submit">Unenroll</button></form></td>
                     </tr>
                 {% endfor %}
             </tbody>
@@ -31,5 +36,5 @@
     <p>You’re not enrolled in any courses yet.</p>
 {% endif %}
 
-<p><a href="{{ url_for('curriculum.course_catalog') }}">Browse the Course Catalog</a></p>
+<p><a class="button secondary" href="{{ url_for('curriculum.course_catalog') }}">Browse course catalog</a></p>
 {% endblock %}
